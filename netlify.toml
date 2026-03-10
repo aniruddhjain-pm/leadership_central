@@ -1,0 +1,20 @@
+[build]
+  command   = "npm run build"
+  publish   = "dist"
+  functions = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# Redirect all routes to index.html for SPA routing
+[[redirects]]
+  from   = "/*"
+  to     = "/index.html"
+  status = 200
+
+# Local dev: netlify dev runs Vite on 5173, serves functions on 8888
+[dev]
+  command     = "npm run dev"
+  port        = 8888
+  targetPort  = 5173
+  autoLaunch  = false
